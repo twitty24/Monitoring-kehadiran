@@ -3,5 +3,11 @@
 <div class="text-center py-5">
     <h1>Sistem Monitoring Kehadiran</h1>
     <p class="text-muted">Catat dan pantau kehadiran dengan mudah.</p>
+    {% if not session.get('user_id') %}
+        <a href="{{ url_for('login') }}" class="btn btn-dark me-2">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline-dark">Daftar</a>
+    {% else %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-dark">Ke Dashboard</a>
+    {% endif %}
 </div>
 {% endblock %}

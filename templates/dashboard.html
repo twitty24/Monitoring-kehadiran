@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<p class="text-muted">Halo, {{ session['nama'] }}. Kamu login sebagai <strong>{{ session['role'] }}</strong>.</p>
+
+{% if session['role'] == 'admin' %}
+    <div class="card shadow-sm">
+        <div class="card-header">Daftar Pengguna</div>
+        <div class="table-responsive">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr><th>ID</th><th>Nama</th><th>Email</th><th>Role</th><th>Terdaftar</th></tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u['id'] }}</td>
+                        <td>{{ u['nama'] }}</td>
+                        <td>{{ u['email'] }}</td>
+                        <td><span class="badge bg-{{ 'danger' if u['role'] == 'admin' else 'secondary' }}">{{ u['role'] }}</span></td>
+                        <td>{{ u['created_at'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">Fitur absen masuk</div>
+{% endif %}
+{% endblock %}
